@@ -9,7 +9,7 @@ This project provides a SDR source block for receivers and a SDR sink block for 
 The SDR blocks make full use of the Pothos framework:
 
 * Streaming buffers for sample data flow
-* Streaming labels for time and burst indicators
+* Stream labels for time and burst indicators
 * Signals and slots for topology-based control
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
