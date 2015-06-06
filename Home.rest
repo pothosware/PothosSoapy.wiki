@@ -5,7 +5,7 @@ Pothos SDR support
 **Disambiguation:**
 This page is for the SDR support toolkit for Pothos.
 Looking for the Pothos SDR development environment for Windows?
-See the `Pothos SDR wiki`_ for more information.
+See the `Pothos SDR wiki`_.
 
 .. _`Pothos SDR wiki`: https://github.com/pothosware/PothosSDR/wiki
 
