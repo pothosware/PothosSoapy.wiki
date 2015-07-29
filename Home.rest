@@ -1,5 +1,5 @@
 ================================
-Pothos SDR support
+Pothos SDR toolkit
 ================================
 
 **Disambiguation:**
@@ -7,17 +7,18 @@ This page is for the SDR support toolkit for Pothos.
 Looking for the Pothos SDR development environment for Windows?
 See the `Pothos SDR wiki`_.
 
-.. _`Pothos SDR wiki`: https://github.com/pothosware/PothosSDR/wiki
-
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/sdr_blocks.png
-
-Welcome to the Pothos software defined radio support project.
-This project provides a SDR source block for receivers and a SDR sink block for transmitters.
+The Pothos SDR toolkit is a component of the `Pothos data-flow framework`_.
+This toolkit provides a SDR source block for receivers and a SDR sink block for transmitters.
 The SDR blocks make full use of the Pothos framework:
 
 * Streaming buffers for sample data flow
 * Stream labels for time and burst indicators
 * Signals and slots for topology-based control
+
+.. _`Pothos data-flow framework`: https://github.com/pothosware/pothos/wiki
+.. _`Pothos SDR wiki`: https://github.com/pothosware/PothosSDR/wiki
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/sdr_blocks.png
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Soapy SDR project
