@@ -1,6 +1,8 @@
 ###########################################################
-SDR blocks documentation
+SDR blocks tutorial
 ###########################################################
+
+.. contents:: SDR blocks tutorial table of contents
 
 ======================================
 Stream parameters
