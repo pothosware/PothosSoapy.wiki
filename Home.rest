@@ -21,6 +21,15 @@ The SDR blocks make full use of the Pothos framework:
 .. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/sdr_blocks.png
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+`Documentation`_
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+See the `tutorial page`_ for a step-by-step guide with helpful screencaps.
+
+.. _`tutorial page`: https://github.com/pothosware/pothos-sdr/wiki/Tutorial
+.. _`Documentation`: https://github.com/pothosware/pothos-sdr/wiki/Tutorial
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Soapy SDR project
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
