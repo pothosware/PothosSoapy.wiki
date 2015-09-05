@@ -3,12 +3,22 @@ SDR blocks documentation
 ###########################################################
 
 ======================================
+Stream parameters
+======================================
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_stream_params.png
+
+======================================
 RX Streaming
 ======================================
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_source_stream.png
 
 ^^^^^^^^^^^^^^^^^^^^
 Continuous streaming
 ^^^^^^^^^^^^^^^^^^^^
+
+The default behavior of the SDR source is to stream continuously upon activation of the topology.
 
 ^^^^^^^^^^^^^^^^^^^^
 Stream labels
@@ -18,9 +28,13 @@ Stream labels
 Burst controls
 ^^^^^^^^^^^^^^^^^^^^
 
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_auto_activate_param.png
+
 ======================================
 TX Streaming
 ======================================
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_sink_stream.png
 
 ^^^^^^^^^^^^^^^^^^^^
 Burst labels
@@ -30,33 +44,43 @@ Burst labels
 Burst scheduling
 ^^^^^^^^^^^^^^^^^^^^
 
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_sink_sched.png
+
 ======================================
+Channel config
+======================================
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_channel_params.png
+
+^^^^^^^^^^^^^^^^^^^^
 Tuning
-======================================
+^^^^^^^^^^^^^^^^^^^^
 
 ^^^^^^^^^^^^^^^^^^^^
 Tune arguments
 ^^^^^^^^^^^^^^^^^^^^
 
-======================================
+^^^^^^^^^^^^^^^^^^^^
+Gain
+^^^^^^^^^^^^^^^^^^^^
+
+^^^^^^^^^^^^^^^^^^^^
 Multi-channel
-======================================
-
-======================================
-Sensors
-======================================
-
-^^^^^^^^^^^^^^^^^^^^
-Global sensors
 ^^^^^^^^^^^^^^^^^^^^
 
-^^^^^^^^^^^^^^^^^^^^
-Channel sensors
-^^^^^^^^^^^^^^^^^^^^
+======================================
+Clocking
+======================================
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_clocking_params.png
 
 ======================================
 GPIO
 ======================================
+
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_gpio_params.png
 
 ^^^^^^^^^^^^^^^^^^^^
 GPIO parameter
@@ -72,4 +96,16 @@ Using events
 
 ^^^^^^^^^^^^^^^^^^^^
 GPIO readback
+^^^^^^^^^^^^^^^^^^^^
+
+======================================
+Sensors
+======================================
+
+^^^^^^^^^^^^^^^^^^^^
+Global sensors
+^^^^^^^^^^^^^^^^^^^^
+
+^^^^^^^^^^^^^^^^^^^^
+Channel sensors
 ^^^^^^^^^^^^^^^^^^^^
