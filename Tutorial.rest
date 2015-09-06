@@ -319,7 +319,8 @@ Clocking
 The clocking parameters are device-wide configurations for clocking and synchronization.
 
 **Note0:** When using several SDR blocks that represent the same underlying device,
-its important to apply the same clocking parameters for each device.
+its important to apply the same clocking parameters for each associated block
+to avoid possible undefined behavior.
 
 ^^^^^^^^^^^^^^^^^^^^
 Clock rate
