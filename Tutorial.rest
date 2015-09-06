@@ -114,7 +114,7 @@ The user has explicit control for bursts and timing using the streamControl() sl
 The default behavior of the SDR source is to stream continuously upon activation of the topology.
 Disable the auto-activation parameter before using advanced the stream control capabilities.
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_auto_activate_param.png
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_auto_activate_manual.png
 
 The following arguments can be passed to the streamControl() slot to control streaming:
 
