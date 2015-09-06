@@ -33,7 +33,7 @@ The key value pairs are the same ones printed by the Soapy SDR Util application:
       instance = 0
       serial = 123456789abcdef
 
-* The device argument {"driver":"bladerf"} would cause other devices, such as rtl, to be ignored.
+* The device argument {"driver":"bladerf"} would cause other drivers, such as rtl, to be ignored.
 * Or use {"driver":"bladerf", "serial":"123456789abcdef"} if the system has multiple blade RFs.
 
 ^^^^^^^^^^^^^^^^^^^^
