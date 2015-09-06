@@ -161,9 +161,9 @@ Burst scheduling
 
 Typically, bursts are sent to the hardware in several fragments.
 Which means that the hardware can transmit the first fragment before the next arrives.
-However, burst scheduling can prevent transmission before until all fragments arrive.
+However, burst scheduling can prevent transmission until all fragments arrive.
 
-As a general utility to users and to demonstrate burst scheduling,
+As a general utility to users and to demonstrate burst-scheduling,
 the pothos-sdr toolkit comes with a TX burst timer block --
 which keeps track of current hardware time
 and inserts a txTime label into the stream to schedule the bursts.
@@ -177,20 +177,108 @@ Channel config
 .. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_channel_params.png
 
 ^^^^^^^^^^^^^^^^^^^^
-Tuning
+Frontend map
 ^^^^^^^^^^^^^^^^^^^^
+
+The frontend map is a hardware-specific string that maps channels to RF frontends.
+Most hardware doesn't support this option and frontend map should be left empty.
+
+^^^^^^^^^^^^^^^^^^^^
+Frequency
+^^^^^^^^^^^^^^^^^^^^
+
+The frequency specifies the center frequency of the channel in Hz.
+
+**Advanced:**
+
+* The frequency can also be set through the setFrequency() slot
+  to be controlled by graphical widgets and other upstream blocks.
+* To specify the frequency on a per-channel basis,
+  simply specify a list of values instead of a single frequency.
+  Example: [1e9, 1.003e9] will set port 0's channel to 1e9
+  and port 1's channel to 1.003e9.
 
 ^^^^^^^^^^^^^^^^^^^^
 Tune arguments
 ^^^^^^^^^^^^^^^^^^^^
 
-^^^^^^^^^^^^^^^^^^^^
-Gain
-^^^^^^^^^^^^^^^^^^^^
+The tune arguments are a dictionary of key-value pairs
+that augment the underlying tuning algorithm.
+Although the tune arguments are hardware-specific,
+the following conventions are followed by most drivers:
+
+* Tune the frontend with an offset, compensated by the baseband CORDIC: {"OFFSET" : 1e6}
+* Tune any specified element in the chain to a specific frequency: {"BB" : 0.0}
+* Ignore any specified element when tuning the chain: {"RF" : "IGNORE"}
+* Most devices will use "RF" to specify the frontend synthesizer
+* Most devices will use "BB" to specify the baseband CORDIC
 
 ^^^^^^^^^^^^^^^^^^^^
-Multi-channel
+Gain mode
 ^^^^^^^^^^^^^^^^^^^^
+
+The gain mode can be used to enable automatic gain control.
+Its hardware-specific, and most drivers do not implement it.
+
+^^^^^^^^^^^^^^^^^^^^
+Gain value
+^^^^^^^^^^^^^^^^^^^^
+
+The gain value can specify the overall amplification (in dB) for the channel,
+or can be used to specify amplification on a per-element basis. Examples:
+
+* Specify the overall gain in dB: 15.5
+* Specify per-element gain settings: {"PGA" : 10.0, "LNA" : 5.5}
+
+**Advanced:**
+
+* The setGain() slot can be used to control the gain
+ via graphical widgets and other upstream blocks.
+ The setGain() slot also accepts the single value
+ or gain element map format described above.
+* To specify the gain on a per-channel basis, simply provide a list of gain settings.
+  Each element in the list can be either a single value or a dictionary mapping.
+
+^^^^^^^^^^^^^^^^^^^^
+Antenna
+^^^^^^^^^^^^^^^^^^^^
+
+The antenna setting is a string that specifies one of the selectable frontend antenna switches.
+Not all hardware has configurable antenna options, leave the antenna setting empty in this case.
+
+**Advanced:**
+
+* The setAntenna() slot can be used to control the antenna switch
+ via graphical widgets and other upstream blocks.
+* To specify the antenna on a per-channel basis,
+  provide an array of antenna strings, one string per channel.
+
+^^^^^^^^^^^^^^^^^^^^
+Bandwidth
+^^^^^^^^^^^^^^^^^^^^
+
+The bandwidth setting configures the baseband filter bandwidth in Hz.
+Not all hardware supports has a baseband filter or supports the exact bandwidth specified.
+Check your device's manual for more information,
+or leave the bandwidth at 0.0 Hz to engage the default behavior.
+
+**Advanced:**
+
+* The setBandwidth() slot can be used to control the filter bandwidth
+  via graphical widgets and other upstream blocks.
+* To specify the bandwidth on a per-channel basis,
+  provide an array of filter settings, one value per channel.
+
+
+^^^^^^^^^^^^^^^^^^^^
+DC offset mode
+^^^^^^^^^^^^^^^^^^^^
+
+The DC offset mode can be used to enable automatic DC offset removal in the hardware.
+Not all hardware supports this option.
+Its recommended to either enable this option when available,
+or to run the calibration utilities for your hardware.
+DC removal can also be handled in software using a DC removal block.
 
 ======================================
 Clocking
