@@ -285,14 +285,14 @@ or can be used to specify amplification on a per-element basis. Examples:
 
 **Slots:**
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_set_gain_slots.png
-
 * The setGain() slot can be used to control the gain
   via graphical widgets and other upstream blocks.
   The setGain() slot also accepts the single value
   or gain element map format described above.
 * Or use the setGainX() slot, where X is a channel number,
   to set the gain on a per-channel basis.
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_set_gain_slots.png
 
 ^^^^^^^^^^^^^^^^^^^^
 Antenna
@@ -347,9 +347,9 @@ DC removal can also be handled in software using a DC removal block.
 Clocking
 ======================================
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_clocking_params.png
-
 The clocking parameters are device-wide configurations for clocking and synchronization.
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_clocking_params.png
 
 **Note0:** When using several SDR blocks that represent the same underlying device,
 its important to apply the same clocking parameters for each associated block
@@ -390,10 +390,10 @@ See the device's manual for time source options.
 GPIO
 ======================================
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_gpio_params.png
-
 The GPIO configuration may be used modify one
 or more GPIO banks or to readback the GPIO state of a bank.
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_gpio_params.png
 
 ^^^^^^^^^^^^^^^^^^^^
 Format
