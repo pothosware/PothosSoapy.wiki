@@ -176,6 +176,18 @@ Channel config
 
 .. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_channel_params.png
 
+The channel parameters configure elements of the upconversion or downconversion path,
+such as tuning, filtering, gain control, and antenna selection.
+
+**Note0:** Most parameters accept either a single value or a list of values to support per-channel configurations.
+When using a single value, that value is applied to the setting for all configured channels.
+Its important to note that each index in such a list is associated with a particular port on the SDR block.
+The Channels parameter from the stream configuration controls the mapping of these indexes to physical device channels.
+
+**Note1:** Most parameters have an associated slot so that they can be set through the topology with a upstream signal.
+A parameter will have the slot setFoo() to apply the Foo setting across all channels,
+and it will have the slots setFooX(), where X is an index, to apply Foo to a specific channel.
+
 ^^^^^^^^^^^^^^^^^^^^
 Frontend map
 ^^^^^^^^^^^^^^^^^^^^
@@ -189,14 +201,17 @@ Frequency
 
 The frequency specifies the center frequency of the channel in Hz.
 
-**Advanced:**
-
-* The frequency can also be set through the setFrequency() slot
-  to be controlled by graphical widgets and other upstream blocks.
 * To specify the frequency on a per-channel basis,
   simply specify a list of values instead of a single frequency.
   Example: [1e9, 1.003e9] will set port 0's channel to 1e9
   and port 1's channel to 1.003e9.
+
+**Slots:**
+
+* The frequency can also be set through the setFrequency() slot
+  to be controlled by graphical widgets and other upstream blocks.
+* Or use the setFrequencyX() slot, where X is a channel number,
+  to set the frequency on a per-channel basis.
 
 ^^^^^^^^^^^^^^^^^^^^
 Tune arguments
@@ -229,16 +244,18 @@ or can be used to specify amplification on a per-element basis. Examples:
 
 * Specify the overall gain in dB: 15.5
 * Specify per-element gain settings: {"PGA" : 10.0, "LNA" : 5.5}
+* To specify the gain on a per-channel basis, simply provide a list of gain settings.
+  Each element in the list can be either a single value or a dictionary mapping:
+  [15.5, {"PGA" : 10.0, "LNA" : 5.5}]
 
-**Advanced:**
+**Slots:**
 
 * The setGain() slot can be used to control the gain
   via graphical widgets and other upstream blocks.
   The setGain() slot also accepts the single value
   or gain element map format described above.
-* To specify the gain on a per-channel basis, simply provide a list of gain settings.
-  Each element in the list can be either a single value or a dictionary mapping:
-  [15.5, {"PGA" : 10.0, "LNA" : 5.5}]
+* Or use the setGainX() slot, where X is a channel number,
+  to set the gain on a per-channel basis.
 
 ^^^^^^^^^^^^^^^^^^^^
 Antenna
@@ -247,13 +264,16 @@ Antenna
 The antenna setting is a string that specifies one of the selectable frontend antenna switches.
 Not all hardware has configurable antenna options, leave the antenna setting empty in this case.
 
-**Advanced:**
-
-* The setAntenna() slot can be used to control the antenna switch
-  via graphical widgets and other upstream blocks.
 * To specify the antenna on a per-channel basis,
   provide an array of antenna strings, one string per channel:
   ["RF1", "RF2"]
+
+**Slots:**
+
+* The setAntenna() slot can be used to control the antenna switch
+  via graphical widgets and other upstream blocks.
+* Or use the setAntennaX() slot, where X is a channel number,
+  to set the antenna on a per-channel basis.
 
 ^^^^^^^^^^^^^^^^^^^^
 Bandwidth
@@ -264,13 +284,16 @@ Not all hardware supports has a baseband filter or supports the exact bandwidth 
 Check your device's manual for more information,
 or leave the bandwidth at 0.0 Hz to engage the default behavior.
 
-**Advanced:**
-
-* The setBandwidth() slot can be used to control the filter bandwidth
-  via graphical widgets and other upstream blocks.
 * To specify the bandwidth on a per-channel basis,
   provide an array of filter settings, one value per channel:
   [10e6, 11e6]
+
+**Slots:**
+
+* The setBandwidth() slot can be used to control the filter bandwidth
+  via graphical widgets and other upstream blocks.
+* Or use the setBandwidthX() slot, where X is a channel number,
+  to set the filter bandwidth on a per-channel basis.
 
 
 ^^^^^^^^^^^^^^^^^^^^
@@ -289,10 +312,45 @@ Clocking
 
 .. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_clocking_params.png
 
+The clocking parameters are device-wide configurations for clocking and synchronization.
+
+**Note0:** When using several SDR blocks that represent the same underlying device,
+its important to apply the same clocking parameters for each device.
+
+^^^^^^^^^^^^^^^^^^^^
+Clock rate
+^^^^^^^^^^^^^^^^^^^^
+
+The clock rate is a value in Hz which controls the clock rate of a master synthesizer.
+Its implementation is hardware-specific and not all rates are possible.
+The user may need to set the master clock rate to achieve specific sample rates
+(in the case of integer decimation or interpolation).
+
+If the clock rate configuration is not supported or the default rate is acceptable,
+users may leave this value at 0.0 Hz -- meaning unspecified clock rate.
+When the clock rate is specified, its value is applied first,
+before the sample rate and frequency are set to avoid configuration mishaps.
+
+^^^^^^^^^^^^^^^^^^^^
+Clock source
+^^^^^^^^^^^^^^^^^^^^
+
+Specify the a string representing the clock's synchronization source.
+Many devices have an option to use an external 10 MHz reference,
+or other such references. See the device's manual for clock source options.
+
+^^^^^^^^^^^^^^^^^^^^
+Time source
+^^^^^^^^^^^^^^^^^^^^
+
+Specify the a string representing the hardware's time source.
+This synchronizes the hardware timestamps with the specified source.
+Some implementations may use this to read the time from an internal GPSDO.
+See the device's manual for time source options.
+
 ======================================
 GPIO
 ======================================
-
 
 .. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_gpio_params.png
 
