@@ -380,10 +380,18 @@ the implementation sets the direction first before applying a new value.
 Examples
 ^^^^^^^^^^^^^^^^^^^^
 
-* Set a single bank specified by name:
-  {"bank":"EXTERNAL", "dir":0x1f, "mask":0x1f, "value":0x05}
-* Special, set multiple banks: {"CONFIG": {"value":0x72},
-  "EXTERNAL": {"dir":0x1f, "mask":0x1f, "value":0x05}}
+Set a single bank specified by name:
+::
+
+    {"bank":"EXTERNAL", "dir":0x1f, "mask":0x1f, "value":0x05}
+
+Or set multiple banks using a list:
+::
+
+    [
+        {"bank":"CONFIG", "value":0x72},
+        {"bank":"EXTERNAL", "dir":0x1f, "mask":0x1f, "value":0x05}
+    ]
 
 ^^^^^^^^^^^^^^^^^^^^
 Slots
@@ -398,7 +406,7 @@ or fill a Pothos::ObjectKwargs when producing a configuration signal in C++.
 Readback
 ^^^^^^^^^^^^^^^^^^^^
 
-Reading back a GPIO bank can be performed using the "getGpioValue" probe signal and slot.
+Reading back a GPIO bank can be performed using the GPIO probe signal and slot:
 Connect a signal to the "probeGetGpioValue" slot to cause query events.
 The signal should provide an argument for the bank name.
 Then connect the slot of a display block to the "getGpioValueTriggered" signal
