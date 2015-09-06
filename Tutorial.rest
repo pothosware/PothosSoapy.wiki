@@ -98,7 +98,7 @@ The receive stream may be decorated with several different labels to indicate co
   When using the burst capabilities, each burst will start with an "rxTime" label.
   In addition, "rxTime" is produced after overflow conditions so that downstream blocks
   can resynchronize their time-tracking.
-* The **"rxEnd"** label is produced at the end of a burst and when streaming is stopped.
+* The **"rxEnd"** label is produced at the end of a burst and when streaming has stopped.
 * The **"rxFreq"** label is produced after the center frequency has been configured.
   The data of the label is a double value representing the frequency in Hz.
   Many of the signal analysis plotters use this label to automatically configure the axis.
@@ -132,8 +132,8 @@ Burst demonstration
 As a useful demonstration of streamControl(),
 the periodic trigger block can be used to request bursts at a regular rate.
 Since many of the plotters only display periodic chunks of the sample stream,
-this little trick makes it possible to display stream from remote
-or embedded devices configured at very high sample rates.
+this little trick makes it possible to visualize a stream from remote
+or embedded devices that are configured at very high sample rates.
 
 .. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_burst_trigger.png
 
