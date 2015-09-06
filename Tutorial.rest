@@ -230,6 +230,11 @@ the following conventions are followed by most drivers:
 * Most devices will use "RF" to specify the frontend synthesizer
 * Most devices will use "BB" to specify the baseband CORDIC
 
+**Slots:**
+
+* The tune arguments can be set through the setFrequency() and setFrequencyX() slots
+  as well by emitting the tune args dictionary as a second optional argument.
+
 ^^^^^^^^^^^^^^^^^^^^
 Gain mode
 ^^^^^^^^^^^^^^^^^^^^
