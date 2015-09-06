@@ -93,16 +93,16 @@ Stream labels
 
 The receive stream may be decorated with several different labels to indicate configuration and events:
 
-* The "rxTime" label is produced at the start of streaming to indicate the stream time.
+* The **"rxTime"** label is produced at the start of streaming to indicate the stream time.
   The data of the label is a 64-bit integer containing the device time in nanoseconds.
   When using the burst capabilities, each burst will start with an "rxTime" label.
   In addition, "rxTime" is produced after overflow conditions so that downstream blocks
   can resynchronize their time-tracking.
-* The "rxEnd" label is produced at the end of a burst and when streaming is stopped.
-* The "rxFreq" label is produced after the center frequency has been configured.
+* The **"rxEnd"** label is produced at the end of a burst and when streaming is stopped.
+* The **"rxFreq"** label is produced after the center frequency has been configured.
   The data of the label is a double value representing the frequency in Hz.
   Many of the signal analysis plotters use this label to automatically configure the axis.
-* The "rxRate" label is produced after the sample rate has been configured.
+* The **"rxRate"** label is produced after the sample rate has been configured.
   The data of the label is a double value representing the sample rate in samples per second.
   Many of the signal analysis plotters use this label to automatically configure the axis.
 
@@ -147,10 +147,26 @@ TX Streaming
 Burst labels
 ^^^^^^^^^^^^^^^^^^^^
 
+Transmit bursts are controlled by stream labels created by upstream blocks.
+In particular:
+
+* The **"txTime"** label indicates the transmit time of the first sample in a burst.
+  The data of the label is a 64-bit integer containing the device time in nanoseconds.
+* The **"txEnd"** label indicates the end of a burst to the hardware.
+  Without the end of burst, the hardware may incur an underflow event.
+
 ^^^^^^^^^^^^^^^^^^^^
 Burst scheduling
 ^^^^^^^^^^^^^^^^^^^^
 
+Typically, bursts are sent to the hardware in several fragments.
+Which means that the hardware can transmit the first fragment before the next arrives.
+However, burst scheduling can prevent transmission before until all fragments arrive.
+
+As a general utility to users and to demonstrate burst scheduling,
+the pothos-sdr toolkit comes with a TX burst timer block --
+which keeps track of current hardware time
+and inserts a txTime label into the stream to schedule the bursts.
 
 .. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_sink_sched.png
 
