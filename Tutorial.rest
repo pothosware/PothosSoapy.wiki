@@ -194,6 +194,8 @@ Frontend map
 
 The frontend map is a hardware-specific string that maps channels to RF frontends.
 Most hardware doesn't support this option and frontend map should be left empty.
+If you device has multiple RF frontends or configurable frontend muxing,
+you may want to check your device's manual for frontend mapping options.
 
 ^^^^^^^^^^^^^^^^^^^^
 Frequency
