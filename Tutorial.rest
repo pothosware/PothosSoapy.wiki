@@ -354,21 +354,57 @@ GPIO
 
 .. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_gpio_params.png
 
-^^^^^^^^^^^^^^^^^^^^
-GPIO parameter
-^^^^^^^^^^^^^^^^^^^^
+The GPIO configuration may be used modify one
+or more GPIO banks or to readback the GPIO state of a bank.
 
 ^^^^^^^^^^^^^^^^^^^^
-Multiple banks
+Format
 ^^^^^^^^^^^^^^^^^^^^
 
-^^^^^^^^^^^^^^^^^^^^
-Using events
-^^^^^^^^^^^^^^^^^^^^
+The GPIO parameters uses a special dictionary of key-value pairs
+to set one or more GPIO banks at activation time.
+The following keys are supported in the dictionary:
+
+* **"bank"** - the name of a GPIO bank
+* **"mask"** - an optional modification mask
+* **"dir"** - an optional data direction setting
+* **"value"** - the new value for the GPIO outputs
+
+**Note0:** The mask parameter is optional and when specified,
+applies to both the data direction and GPIO value modification.
+
+**Note1:** The direction parameter is optional and when specified,
+the implementation sets the direction first before applying a new value.
 
 ^^^^^^^^^^^^^^^^^^^^
-GPIO readback
+Examples
 ^^^^^^^^^^^^^^^^^^^^
+
+* Set a single bank specified by name:
+  {"bank":"EXTERNAL", "dir":0x1f, "mask":0x1f, "value":0x05}
+* Special, set multiple banks: {"CONFIG": {"value":0x72},
+  "EXTERNAL": {"dir":0x1f, "mask":0x1f, "value":0x05}}
+
+^^^^^^^^^^^^^^^^^^^^
+Slots
+^^^^^^^^^^^^^^^^^^^^
+
+The setGpioConfig() slot can be used to control the GPIOs
+via graphical widgets and other upstream blocks.
+Simply use the same configuration dictionary in the configuration widget,
+or fill a Pothos::ObjectKwargs when producing a configuration signal in C++.
+
+^^^^^^^^^^^^^^^^^^^^
+Readback
+^^^^^^^^^^^^^^^^^^^^
+
+Reading back a GPIO bank can be performed using the "getGpioValue" probe signal and slot.
+Connect a signal to the "probeGetGpioValue" slot to cause query events.
+The signal should provide an argument for the bank name.
+Then connect the slot of a display block to the "getGpioValueTriggered" signal
+to visualize a live display of the GPIO state.
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_gpio_read.png
 
 ======================================
 Sensors
