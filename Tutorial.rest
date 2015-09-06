@@ -233,11 +233,12 @@ or can be used to specify amplification on a per-element basis. Examples:
 **Advanced:**
 
 * The setGain() slot can be used to control the gain
- via graphical widgets and other upstream blocks.
- The setGain() slot also accepts the single value
- or gain element map format described above.
+  via graphical widgets and other upstream blocks.
+  The setGain() slot also accepts the single value
+  or gain element map format described above.
 * To specify the gain on a per-channel basis, simply provide a list of gain settings.
-  Each element in the list can be either a single value or a dictionary mapping.
+  Each element in the list can be either a single value or a dictionary mapping:
+  [15.5, {"PGA" : 10.0, "LNA" : 5.5}]
 
 ^^^^^^^^^^^^^^^^^^^^
 Antenna
@@ -249,9 +250,10 @@ Not all hardware has configurable antenna options, leave the antenna setting emp
 **Advanced:**
 
 * The setAntenna() slot can be used to control the antenna switch
- via graphical widgets and other upstream blocks.
+  via graphical widgets and other upstream blocks.
 * To specify the antenna on a per-channel basis,
-  provide an array of antenna strings, one string per channel.
+  provide an array of antenna strings, one string per channel:
+  ["RF1", "RF2"]
 
 ^^^^^^^^^^^^^^^^^^^^
 Bandwidth
@@ -267,7 +269,8 @@ or leave the bandwidth at 0.0 Hz to engage the default behavior.
 * The setBandwidth() slot can be used to control the filter bandwidth
   via graphical widgets and other upstream blocks.
 * To specify the bandwidth on a per-channel basis,
-  provide an array of filter settings, one value per channel.
+  provide an array of filter settings, one value per channel:
+  [10e6, 11e6]
 
 
 ^^^^^^^^^^^^^^^^^^^^
