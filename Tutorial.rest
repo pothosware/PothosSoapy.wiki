@@ -5,6 +5,23 @@ SDR blocks tutorial
 .. contents:: SDR blocks tutorial table of contents
 
 ======================================
+Control demonstration
+======================================
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/sdr_demo_controller.png
+
+The Pothos SDR toolkit comes with a demonstration control block
+that shows how to use signals and slots to control the SDR blocks,
+how to use the receive labels to determine time stamps and ends of bursts,
+and how to use the transmit labels to control transmit time and bursts.
+
+Please take a look at the `DemoController source code`_.
+The code is well commented and demonstrates how to use labels,
+how to use time stamps, and how to make configuration calls.
+
+.. _`DemoController source code`: https://github.com/pothosware/pothos-sdr/blob/master/DemoController.cpp
+
+======================================
 Stream parameters
 ======================================
 
@@ -180,23 +197,6 @@ which keeps track of current hardware time
 and inserts a txTime label into the stream to schedule the bursts.
 
 .. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_sink_sched.png
-
-======================================
-Control demonstration
-======================================
-
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/sdr_demo_controller.png
-
-The Pothos SDR toolkit comes with a demonstration control block
-that shows how to use signals and slots to control the SDR blocks,
-how to use the receive labels to determine time stamps and ends of bursts,
-and how to use the transmit labels to control transmit time and bursts.
-
-Please take a look at the `DemoController source code`_.
-The code is well commented and demonstrates how to use labels,
-how to use time stamps, and how to make configuration calls.
-
-.. _`DemoController source code`: https://github.com/pothosware/pothos-sdr/blob/master/DemoController.cpp
 
 ======================================
 Channel config
