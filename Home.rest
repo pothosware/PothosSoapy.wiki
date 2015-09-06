@@ -24,7 +24,8 @@ The SDR blocks make full use of the Pothos framework:
 `Documentation`_
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-See the `tutorial page`_ for a step-by-step guide with helpful screencaps.
+See the `tutorial page`_ for a step-by-step guide with helpful screencaps
+and demonstrations.
 
 .. _`tutorial page`: https://github.com/pothosware/pothos-sdr/wiki/Tutorial
 .. _`Documentation`: https://github.com/pothosware/pothos-sdr/wiki/Tutorial
@@ -42,19 +43,3 @@ Its important to note that not all hardware supports all of the available featur
 
 .. _`SoapySDR project`: https://github.com/pothosware/SoapySDR/wiki
 
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Control demonstration
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/sdr_demo_controller.png
-
-The Pothos SDR toolkit comes with a demonstration control block
-that shows how to use signals and slots to control the SDR blocks,
-how to use the receive labels to determine time stamps and ends of bursts,
-and how to use the transmit labels to control transmit time and bursts.
-
-Please take a look at the `DemoController source code`_.
-The code is well commented and demonstrates how to use labels,
-how to use time stamps, and how to make configuration calls.
-
-.. _`DemoController source code`: https://github.com/pothosware/pothos-sdr/blob/master/DemoController.cpp
