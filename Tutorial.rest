@@ -482,6 +482,6 @@ such as lo_locked for the RF frontend.
 To trigger a channel sensor read, an upstream block emits a signal
 with the sensor name as a parameter to the "probeGetSensorX" slot,
 where X represents an available channel index.
-The SDR block will emit the sensor value on the "getSensorTriggeredX" signal.
+The SDR block will emit the sensor value on the "getSensorXTriggered" signal.
 
 .. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/docs_sdr_channel_sensor.png
