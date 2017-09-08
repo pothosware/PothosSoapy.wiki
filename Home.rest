@@ -15,10 +15,10 @@ The SDR blocks make full use of the Pothos framework:
 * Stream labels for time and burst indicators
 * Signals and slots for topology-based control
 
-.. _`Pothos data-flow framework`: https://github.com/pothosware/pothos/wiki
+.. _`Pothos data-flow framework`: https://github.com/pothosware/PothosCore/wiki
 .. _`Pothos SDR wiki`: https://github.com/pothosware/PothosSDR/wiki
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-sdr/images/sdr_blocks.png
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/PothosSoapy/images/sdr_blocks.png
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 `Documentation`_
@@ -27,8 +27,8 @@ The SDR blocks make full use of the Pothos framework:
 See the `tutorial page`_ for a step-by-step guide with helpful screencaps
 and demonstrations.
 
-.. _`tutorial page`: https://github.com/pothosware/pothos-sdr/wiki/Tutorial
-.. _`Documentation`: https://github.com/pothosware/pothos-sdr/wiki/Tutorial
+.. _`tutorial page`: https://github.com/pothosware/PothosSoapy/wiki/Tutorial
+.. _`Documentation`: https://github.com/pothosware/PothosSoapy/wiki/Tutorial
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Soapy SDR project
